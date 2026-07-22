@@ -1,0 +1,103 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #fcfbf9;
+  color: #8b0000;
+  padding: 40px 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Header (Ortalanmış Düzen) */
+.site-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 50px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 2.4rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #8b0000;
+  margin-bottom: 15px;
+}
+
+.nav {
+  display: flex;
+  gap: 25px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #a34848;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.nav a:hover,
+.nav a.active {
+  color: #8b0000;
+}
+
+/* Gerçek 3 Sütunlu Masonry */
+.gallery-grid {
+  display: flex;
+  gap: 25px;
+  align-items: flex-start;
+}
+
+.column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.column img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Mobil Uyum */
+@media (max-width: 800px) {
+  .gallery-grid {
+    flex-direction: column;
+  }
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 80px;
+  font-size: 0.8rem;
+  color: #888888;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .site-header {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .nav a {
+    margin-left: 0;
+    margin-right: 20px;
+  }
+}
