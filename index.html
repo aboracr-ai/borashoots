@@ -3,50 +3,128 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio</title>
+  <title>borashoots</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <<header class="site-header">
-    <h1 class="logo">borashoots</h1>
-    <nav class="nav">
-      <a href="#work" class="active">Work</a>
-      <a href="#about">About</a>
-    </nav>
-  </header>
+  <div class="layout">
+    <!-- Sol Sabit Menü -->
+    <aside class="sidebar">
+      <h1 class="logo">borashoots</h1>
+      <nav class="nav">
+        <a href="#" id="show-featured" class="active">home</a>
+        <a href="#" id="show-portfolio">portfolio</a>
+      </nav>
 
-  <main class="gallery-grid">
-    <!-- 1. Sütun -->
-    <div class="column">
-      <img src="DSCF0062.JPG" alt="Fotoğraf 1" loading="lazy">
-      <img src="DSCF0308.JPG" alt="Fotoğraf 4" loading="lazy">
-      <img src="DSCF0348.JPG" alt="Fotoğraf 7" loading="lazy">
-      <img src="IMG_5307.jpeg" alt="Fotoğraf 10" loading="lazy">
-      <img src="IMG_6668.JPG" alt="Fotoğraf 13" loading="lazy">
-    </div>
+      <!-- Sosyal Medya Bağlantıları -->
+      <div class="social-links">
+        <a href="https://www.instagram.com/a.boracr/" target="_blank" rel="noopener noreferrer">instagram</a>
+        <a href="https://unsplash.com/@boraacar" target="_blank" rel="noopener noreferrer">unsplash</a>
+      </div>
+    </aside>
 
-    <!-- 2. Sütun -->
-    <div class="column">
-      <img src="DSCF0298.JPG" alt="Fotoğraf 2" loading="lazy">
-      <img src="DSCF0314.JPG" alt="Fotoğraf 5" loading="lazy">
-      <img src="DSCF0350.JPG" alt="Fotoğraf 8" loading="lazy">
-      <img src="IMG_6642.jpeg" alt="Fotoğraf 11" loading="lazy">
-    </div>
+    <!-- Sağ İçerik Alanı -->
+    <main class="content-area">
+      <!-- Ana Öne Çıkan Resim -->
+      <div id="featured-view" class="featured-wrapper fade-in">
+        <img src="DSCF0062.JPG" alt="Featured Photography" loading="lazy">
+      </div>
 
-    <!-- 3. Sütun -->
-    <div class="column">
-      <img src="DSCF0305.JPG" alt="Fotoğraf 3" loading="lazy">
-      <img src="DSCF0317.JPG" alt="Fotoğraf 6" loading="lazy">
-      <img src="DSCF0324.JPG" alt="Fotoğraf 9" loading="lazy">
-      <img src="IMG_4832.jpeg" alt="Fotoğraf 12" loading="lazy">
-      <img src="IMG_6667.JPG" alt="Fotoğraf 14" loading="lazy">
-    </div>
-  </main>
+      <!-- Portfolio Grid -->
+      <div id="portfolio-view" class="gallery-grid fade-in" style="display: none;">
+        <img src="DSCF0062.JPG" alt="Photography" loading="lazy">
+        <img src="DSCF0250.JPG" alt="Photography" loading="lazy">
+        <img src="DSCF0263.JPG" alt="Photography" loading="lazy">
+        <img src="DSCF0298.JPG" alt="Photography" loading="lazy">
+        <img src="DSCF0305.JPG" alt="Photography" loading="lazy">
+        <img src="DSCF0308.JPG" alt="Photography" loading="lazy">
+        <img src="DSCF0314.JPG" alt="Photography" loading="lazy">
+        <img src="DSCF0317.JPG" alt="Photography" loading="lazy">
+        <img src="DSCF0324.JPG" alt="Photography" loading="lazy">
+        <img src="DSCF0347.JPG" alt="Photography" loading="lazy">
+        <img src="DSCF0348.JPG" alt="Photography" loading="lazy">
+        <img src="DSCF0350.JPG" alt="Photography" loading="lazy">
+        <img src="DSCF0353.JPG" alt="Photography" loading="lazy">
+        <img src="IMG_4832.jpeg" alt="Photography" loading="lazy">
+        <img src="IMG_5307.jpeg" alt="Photography" loading="lazy">
+        <img src="IMG_6642.jpeg" alt="Photography" loading="lazy">
+        <img src="IMG_6667.JPG" alt="Photography" loading="lazy">
+        <img src="IMG_6668.JPG" alt="Photography" loading="lazy">
+      </div>
+    </main>
+  </div>
 
-  <footer class="site-footer">
-    <p>&copy; 2026 — All rights reserved.</p>
-  </footer>
+  <!-- Tam Ekran Galeri (Lightbox) -->
+  <div id="lightbox" class="lightbox">
+    <span class="close">&times;</span>
+    <button class="prev-btn">&#10094;</button>
+    <img id="lightbox-img" src="" alt="Large View">
+    <button class="next-btn">&#10095;</button>
+  </div>
+
+  <script>
+    const featuredView = document.getElementById('featured-view');
+    const portfolioView = document.getElementById('portfolio-view');
+    const btnHome = document.getElementById('show-featured');
+    const btnPortfolio = document.getElementById('show-portfolio');
+
+    btnHome.addEventListener('click', (e) => {
+      e.preventDefault();
+      featuredView.style.display = 'flex';
+      portfolioView.style.display = 'none';
+      btnHome.classList.add('active');
+      btnPortfolio.classList.remove('active');
+    });
+
+    btnPortfolio.addEventListener('click', (e) => {
+      e.preventDefault();
+      featuredView.style.display = 'none';
+      portfolioView.style.display = 'grid';
+      btnPortfolio.classList.add('active');
+      btnHome.classList.remove('active');
+    });
+
+    const images = Array.from(document.querySelectorAll('.gallery-grid img'));
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const closeBtn = document.querySelector('.close');
+    const prevBtn = document.querySelector('.prev-btn');
+    const nextBtn = document.querySelector('.next-btn');
+
+    let currentIndex = 0;
+
+    function showImage(index) {
+      if (index < 0) currentIndex = images.length - 1;
+      else if (index >= images.length) currentIndex = 0;
+      else currentIndex = index;
+      
+      lightboxImg.src = images[currentIndex].src;
+    }
+
+    images.forEach((img, index) => {
+      img.addEventListener('click', () => {
+        currentIndex = index;
+        showImage(currentIndex);
+        lightbox.classList.add('active');
+      });
+    });
+
+    closeBtn.addEventListener('click', () => lightbox.classList.remove('active'));
+    prevBtn.addEventListener('click', () => showImage(currentIndex - 1));
+    nextBtn.addEventListener('click', () => showImage(currentIndex + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('active')) return;
+      if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
+      if (e.key === 'ArrowRight') showImage(currentIndex + 1);
+      if (e.key === 'Escape') lightbox.classList.remove('active');
+    });
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.classList.remove('active');
+    });
+  </script>
 
 </body>
 </html>
